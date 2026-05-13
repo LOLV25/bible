@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+    <title>Cantares 1:15 | 💌</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            min-height:100vh;
+            background:radial-gradient(circle at 10% 30%, #fbf5e8, #f7ebd0);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:1.5rem;
+            font-family:'Inter', sans-serif;
+            position:relative;
+            overflow-x:hidden;
+        }
+
+        body::before{
+            content:"✝";
+            position:absolute;
+            bottom:0;
+            right:0;
+            font-size:18vw;
+            color:rgba(210,180,140,0.08);
+            transform:rotate(10deg);
+            pointer-events:none;
+        }
+
+        body::after{
+            content:"🌾";
+            position:absolute;
+            top:5%;
+            left:2%;
+            font-size:12vw;
+            color:rgba(160,120,70,0.06);
+            pointer-events:none;
+        }
+
+        .glass-card{
+            width:100%;
+            max-width:650px;
+            background:rgba(255,253,245,0.88);
+            backdrop-filter:blur(12px);
+            border-radius:3rem;
+            padding:2rem 1.8rem 2.5rem;
+            text-align:center;
+            box-shadow:0 25px 45px rgba(100,70,40,0.2);
+            border:1px solid rgba(255,245,215,0.8);
+        }
+
+        .title-note{
+            font-family:'Playfair Display', serif;
+            font-size:0.9rem;
+            letter-spacing:4px;
+            text-transform:uppercase;
+            color:#b87c4f;
+            margin-bottom:1rem;
+        }
+
+        /* Biblia */
+
+        .bible-container{
+            margin:1.5rem 0 2rem;
+            display:inline-block;
+            cursor:pointer;
+            transition:0.3s;
+            filter:drop-shadow(0 12px 18px rgba(0,0,0,0.15));
+        }
+
+        .bible-container:hover{
+            transform:scale(1.03);
+        }
+
+        .bible-container:active{
+            transform:scale(0.96);
+        }
+
+        .bible-icon{
+            width:170px;
+            height:200px;
+            background:linear-gradient(145deg,#5b3c1a,#2f1f0c);
+            border-radius:16px 28px 28px 16px;
+            position:relative;
+            margin:auto;
+            box-shadow:
+                12px 12px 20px rgba(0,0,0,0.2),
+                inset 0 1px 1px rgba(255,245,200,0.5);
+        }
+
+        .bible-icon::before{
+            content:"";
+            position:absolute;
+            top:12px;
+            left:12px;
+            right:12px;
+            bottom:12px;
+            background:linear-gradient(135deg,#f9e0a0,#e9c882);
+            border-radius:8px 18px 18px 8px;
+        }
+
+        .bible-icon::after{
+            content:"";
+            position:absolute;
+            top:18px;
+            left:-6px;
+            width:14px;
+            height:164px;
+            background:linear-gradient(to right,#836e48,#c9aa6f);
+            border-radius:20px 6px 6px 20px;
+        }
+
+        .cross-symbol{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            z-index:2;
+            font-size:3.8rem;
+            color:#3e2a1a;
+        }
+
+        .bible-text{
+            position:absolute;
+            bottom:20px;
+            left:0;
+            right:0;
+            width:fit-content;
+            margin:auto;
+            padding:4px 12px;
+            background:rgba(0,0,0,0.2);
+            border-radius:40px;
+            color:#f5e2b0;
+            font-size:0.75rem;
+            font-weight:600;
+            z-index:2;
+        }
+
+        .click-hint{
+            margin-top:1rem;
+            display:inline-block;
+            padding:6px 18px;
+            border-radius:60px;
+            background:rgba(240,220,180,0.5);
+            color:#ab7b4c;
+            font-size:0.9rem;
+            font-weight:500;
+        }
+
+        footer{
+            margin-top:2rem;
+            font-size:0.7rem;
+            color:#b3926e;
+        }
+
+        /* Modal */
+
+        .modal-page{
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(30,20,12,0.92);
+            backdrop-filter:blur(10px);
+            justify-content:center;
+            align-items:center;
+            z-index:999;
+            opacity:0;
+            transition:0.4s;
+        }
+
+        .modal-page.show-modal{
+            display:flex;
+            opacity:1;
+        }
+
+        .verse-card{
+            width:90%;
+            max-width:550px;
+            background:linear-gradient(145deg,#fffcf5,#fff5e6);
+            border-radius:2.5rem;
+            padding:2.2rem 2rem;
+            text-align:center;
+            position:relative;
+            transform:scale(0.95);
+            transition:0.3s;
+            box-shadow:0 30px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal-page.show-modal .verse-card{
+            transform:scale(1);
+        }
+
+        .close-modal-btn{
+            position:absolute;
+            top:1rem;
+            right:1rem;
+            width:42px;
+            height:42px;
+            border:none;
+            border-radius:50%;
+            background:rgba(180,130,70,0.2);
+            color:#9b6a3c;
+            font-size:1.4rem;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        .close-modal-btn:hover{
+            background:#c29a6b;
+            color:white;
+            transform:rotate(90deg);
+        }
+
+        .verse-title{
+            font-family:'Playfair Display', serif;
+            font-size:2rem;
+            color:#7a4a2a;
+            margin-bottom:0.5rem;
+        }
+
+        .verse-decoration{
+            margin:1rem 0;
+            color:#cfb07c;
+        }
+
+        .special-message{
+            font-family:'Playfair Display', serif;
+            font-size:1.35rem;
+            line-height:1.6;
+            color:#3e2a1c;
+            background:rgba(250,240,220,0.6);
+            padding:1.2rem;
+            border-radius:1.8rem;
+            margin:1rem 0;
+        }
+
+        .original-verse{
+            display:inline-block;
+            margin-top:1rem;
+            background:#fef3e0;
+            padding:0.6rem 1rem;
+            border-radius:40px;
+            font-size:0.92rem;
+            color:#a06e42;
+        }
+
+        .floral-icon{
+            margin-top:1rem;
+            font-size:1.4rem;
+            color:#cb9e6b;
+        }
+
+        .small-note{
+            margin-top:1rem;
+            font-size:0.75rem;
+            color:#b28954;
+        }
+
+        @media(max-width:550px){
+
+            .glass-card{
+                padding:1.5rem;
+            }
+
+            .bible-icon{
+                width:140px;
+                height:165px;
+            }
+
+            .special-message{
+                font-size:1.1rem;
+            }
+
+            .verse-title{
+                font-size:1.6rem;
+            }
+
+        }
+
+
+
+        /* ========================= */
+/* RESPONSIVE PARA TELÉFONOS */
+/* ========================= */
+
+@media screen and (max-width: 768px) {
+
+    body{
+        padding: 1rem;
+    }
+
+    .glass-card{
+        width: 100%;
+        padding: 1.5rem 1.2rem 2rem;
+        border-radius: 2rem;
+    }
+
+    .title-note{
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        line-height: 1.5;
+    }
+
+    .bible-container{
+        margin: 1.2rem 0 1.5rem;
+    }
+
+    .bible-icon{
+        width: 140px;
+        height: 165px;
+    }
+
+    .bible-icon::after{
+        height: 132px;
+    }
+
+    .cross-symbol{
+        font-size: 3rem;
+    }
+
+    .bible-text{
+        font-size: 0.65rem;
+        padding: 4px 10px;
+    }
+
+    .click-hint{
+        font-size: 0.8rem;
+        padding: 6px 14px;
+    }
+
+    footer{
+        font-size: 0.65rem;
+        line-height: 1.6;
+    }
+
+    /* MODAL */
+
+    .verse-card{
+        width: 95%;
+        padding: 1.5rem 1.2rem;
+        border-radius: 2rem;
+    }
+
+    .verse-title{
+        font-size: 1.6rem;
+    }
+
+    .verse-decoration{
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .special-message{
+        font-size: 1.05rem;
+        line-height: 1.7;
+        padding: 1rem;
+        border-radius: 1.4rem;
+    }
+
+    .original-verse{
+        font-size: 0.8rem;
+        line-height: 1.5;
+        padding: 0.8rem 1rem;
+    }
+
+    .floral-icon{
+        font-size: 1.1rem;
+    }
+
+    .small-note{
+        font-size: 0.7rem;
+    }
+
+    .close-modal-btn{
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+        top: 0.8rem;
+        right: 0.8rem;
+    }
+
+}
+
+
+/* ======================== */
+/* TELÉFONOS MUY PEQUEÑOS */
+/* ======================== */
+
+@media screen and (max-width: 420px) {
+
+    .glass-card{
+        padding: 1.2rem 1rem 1.8rem;
+    }
+
+    .title-note{
+        font-size: 0.68rem;
+    }
+
+    .bible-icon{
+        width: 120px;
+        height: 145px;
+    }
+
+    .bible-icon::after{
+        height: 115px;
+    }
+
+    .cross-symbol{
+        font-size: 2.5rem;
+    }
+
+    .bible-text{
+        font-size: 0.58rem;
+    }
+
+    .click-hint{
+        font-size: 0.72rem;
+    }
+
+    .verse-title{
+        font-size: 1.4rem;
+    }
+
+    .special-message{
+        font-size: 0.95rem;
+    }
+
+    .original-verse{
+        font-size: 0.72rem;
+    }
+
+}
+
+
+/* ======================== */
+/* TABLETS */
+/* ======================== */
+
+@media screen and (min-width: 769px) and (max-width: 1024px){
+
+    .glass-card{
+        max-width: 720px;
+        padding: 2.5rem;
+    }
+
+    .verse-card{
+        max-width: 620px;
+    }
+
+    .special-message{
+        font-size: 1.3rem;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="glass-card">
+
+        <div class="title-note">
+            <i class="fas fa-feather-alt"></i>
+            Cántico de los Cantares
+            <i class="fas fa-dove"></i>
+        </div>
+
+        <!-- Biblia -->
+
+        <div class="bible-container" id="bibleClickArea">
+
+            <div class="bible-icon">
+
+                <div class="cross-symbol">
+                    <i class="fas fa-cross"></i>
+                </div>
+
+                <div class="bible-text">
+                    SAGRADA BIBLIA
+                </div>
+
+            </div>
+
+            <div class="click-hint">
+                <i class="fas fa-music"></i>
+                Toca la Biblia
+                <i class="fas fa-book-open"></i>
+            </div>
+
+        </div>
+
+        <footer>
+            ✝ “He aquí que tú eres hermosa, vida mía 🤗💌” ✝
+        </footer>
+
+    </div>
+
+
+    <div id="verseModal" class="modal-page">
+
+        <div class="verse-card">
+
+            <button class="close-modal-btn" id="closeModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="verse-title">
+                Cantares 1:15
+            </div>
+
+            <div class="verse-decoration">
+                <i class="fas fa-star-of-life"></i>
+                Palabra de vida
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="special-message">
+                “Eres hermosa y pura ante los ojos<br>
+                de Dios, y serás igual de<br>
+                hermosa y pura ante los ojos<br>
+                de aquel joven que Dios<br>
+                preparó para ti, desde antes<br>
+                de la fundación del mundo.”
+            </div>
+
+            <div class="original-verse">
+                <i class="fas fa-bible"></i>
+                “He aquí que tú eres hermosa, amada mía;
+                tus ojos son como palomas.”
+                (Cantares 1:15)
+            </div>
+
+            <div class="floral-icon">
+                <i class="fas fa-leaf"></i>
+                <i class="fas fa-dove"></i>
+                <i class="fas fa-leaf"></i>
+            </div>
+
+            <div class="small-note">
+                <i class="fas fa-music"></i>
+                Amor Mio 🥰
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        (function(){
+
+            // musica
+            const music = new Audio("Marcela_Gandara.mp3");
+
+            music.loop = false;
+            music.volume = 1;
+
+            const modal = document.getElementById("verseModal");
+            const closeBtn = document.getElementById("closeModalBtn");
+            const bibleArea = document.getElementById("bibleClickArea");
+
+            function openVersePage(){
+
+                modal.classList.add("show-modal");
+                document.body.style.overflow = "hidden";
+
+            }
+
+            function closeModal(){
+
+                modal.classList.remove("show-modal");
+                document.body.style.overflow = "";
+
+                music.pause();
+                music.currentTime = 0;
+
+            }
+
+            function handleBibleClick(){
+
+                // Reinicia la música
+                music.pause();
+                music.currentTime = 0;
+
+                // Reproduce la canción
+                music.play();
+
+                openVersePage();
+
+                bibleArea.style.transform = "scale(0.96)";
+
+                setTimeout(() => {
+                    bibleArea.style.transform = "";
+                }, 150);
+
+            }
+
+            bibleArea.addEventListener("click", handleBibleClick);
+
+            closeBtn.addEventListener("click", function(e){
+
+                e.stopPropagation();
+                closeModal();
+
+            });
+
+            modal.addEventListener("click", function(e){
+
+                if(e.target === modal){
+                    closeModal();
+                }
+
+            });
+
+            document.addEventListener("keydown", function(e){
+
+                if(e.key === "Escape"){
+                    closeModal();
+                }
+
+            });
+
+        })();
+
+    </script>
+
+</body>
+</html>
